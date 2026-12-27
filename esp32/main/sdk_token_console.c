@@ -17,6 +17,9 @@
 #include "muse_bootguard.h"
 #include "muse_local_press.h"
 #include "muse_restart.h"
+#if CONFIG_MUSE_TTS_GOOGLE
+#include "muse_tts_google.h"
+#endif
 #include "sdk_token_console.h"
 #if CONFIG_HOMEHUB_PAIR_CONFIRM_CONSOLE
 #include "pair_confirm_console.h"
@@ -130,6 +133,9 @@ bool sdk_token_console_command(const char *line) {
     if (pair_confirm_console_command(line)) return true;   // test rigs (dev builds only)
 #endif
     if (proxy_command(line)) return true;
+#if CONFIG_MUSE_TTS_GOOGLE
+    if (muse_tts_google_console(line)) return true;
+#endif
     if (!strcmp(line, "version")) {
         // The web flasher reads the version back before it says Done.
         printf("@version %s\n", esp_app_get_description()->version);

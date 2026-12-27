@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "muse_tts_google.h"
 #include "muse_restart.h"
 #include "muse_bootguard.h"
 #include "muse_stack.h"
@@ -923,6 +924,9 @@ static void boot_task(void *arg) {
         MUSE_TASK_END();
     }
     load_creds();
+#if CONFIG_MUSE_TTS_GOOGLE
+    muse_tts_google_start();
+#endif
     muse_app_run(muse_board_get());
 #if CONFIG_CAPABILITIES_REGISTRY
     // The battery as a device for apps, now the board is up. Here rather than

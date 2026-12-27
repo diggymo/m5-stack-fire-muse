@@ -410,6 +410,7 @@ static bool wake_note_wanted(void)
 static volatile bool s_monitor;
 static volatile float s_monitor_db = -100.0f;
 static volatile bool s_chirp;
+static volatile bool s_ready_chime;
 static volatile bool s_loopback;
 static volatile bool s_mp3test;
 #if CONFIG_CAPABILITIES_REGISTRY
@@ -3525,7 +3526,7 @@ static void voice_task(void *arg)
              * does the wake word opt-in. Not muse_wakeword_listening(): it
              * reads false while resting, and briefly after a reply until the
              * wake task applies playback off. */
-            bool rest = asleep && battery && !s_chirp && !s_mp3test && !s_loopback && !clip_queued() &&
+            bool rest = asleep && battery && !s_chirp && !s_ready_chime && !s_mp3test && !s_loopback && !clip_queued() &&
                         !app_sound_waiting() && !client_playing() && !muse_wakeword_enabled();
 #if CONFIG_MUSE_REALTIME_VOICE
             rest = rest && !call_waiting();   /* a call asked for (muse_input_call wakes this wait) starts now */
@@ -3578,13 +3579,21 @@ static void voice_task(void *arg)
              * while none plays (a claim ends a client's stream). */
             bool app_sound = app_sound_waiting() && !app_sound_yields() && !client_playing();
 #endif
-            if (s_chirp || s_mp3test || s_loopback) {
+            if (s_chirp || s_ready_chime || s_mp3test || s_loopback) {
                 claim_audio(true);
             }
             if (s_chirp) {
                 s_chirp = false;
                 muse_wakeword_set_playback(true);
                 muse_audio_chirp(1);
+                muse_wakeword_set_playback(false);
+                pre_reset();
+            }
+            if (s_ready_chime) {
+                s_ready_chime = false;
+                muse_wakeword_set_playback(true);
+                muse_audio_ready_chime();
+                ESP_LOGI(TAG, "ready chime played");
                 muse_wakeword_set_playback(false);
                 pre_reset();
             }
@@ -4128,6 +4137,12 @@ void muse_voice_stop_tone(void)
     taskEXIT_CRITICAL(&s_tone_lock);
 }
 #endif
+
+void muse_voice_request_ready_chime(void)
+{
+    s_ready_chime = true;
+    muse_state_nudge();
+}
 
 void muse_voice_request_loopback(void)
 {

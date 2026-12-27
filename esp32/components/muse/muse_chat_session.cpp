@@ -152,7 +152,11 @@ static_assert(MP3_BUF > MP3_POLL_ROOM + MP3_HOLD, "reads would stall with the MP
 #define MP3_DECODE_JUNK_MAX (32 * 1024)    /* searched since the last frame decoded: no more */
 #define MP3_DECODE_JUNK_TOTAL (64 * 1024)  /* nor in all: a file's whole search stays bounded */
 #define EV_TEXT 72
+#if CONFIG_MUSE_TTS_GOOGLE
+#define CAPTION_TEXT 2048                  /* spoken replies in Japanese: 3 bytes a character */
+#else
 #define CAPTION_TEXT 1024                  /* a message's text, for captions timed to its speech */
+#endif
 #if CONFIG_MUSE_BOARD_SENSECAP_WATCHER || CONFIG_MUSE_LATEST_REPLY
 #define TEXT_MAX (32 * 1024)               /* the whole reply, kept for later review, in PSRAM */
 #else
@@ -417,6 +421,11 @@ struct pending_t {
  * there (the AIPI), so Wi-Fi setup and TLS have the internal RAM. */
 EXT_RAM_BSS_ATTR static turn_t s_turn;
 EXT_RAM_BSS_ATTR static pending_t s_pending;
+
+extern "C" bool muse_chat_reply_pending(void)
+{
+    return s_pending.active;
+}
 static muse_options_t *s_option_send, *s_option_save;
 static bool s_option_sending;
 static int64_t s_option_state_us;

@@ -311,6 +311,11 @@ menu "Muse"
         config MUSE_BOARD_M5STACK_CORE2
             bool "M5Stack Core2 v1.0 (ESP32, touch LCD, touch-strip talk)"
             depends on IDF_TARGET_ESP32
+
+        config MUSE_BOARD_M5STACK_FIRE
+            bool "M5Stack Fire v2.7 (ESP32, 320x240 LCD, three buttons, no touch)"
+            depends on IDF_TARGET_ESP32
+
         config MUSE_BOARD_FNK0104B
             bool "Freenove FNK0104B (ESP32-S3, 240x320 touch LCD, ES8311 speaker and mic)"
             depends on IDF_TARGET_ESP32S3
@@ -484,6 +489,7 @@ menu "Muse"
         default "m5stack_cores3lite" if MUSE_BOARD_M5STACK_CORES3LITE
         default "m5stack_stackchan" if MUSE_BOARD_M5STACK_STACKCHAN
         default "m5stack_core2" if MUSE_BOARD_M5STACK_CORE2
+        default "m5stack_fire" if MUSE_BOARD_M5STACK_FIRE
         default "fnk0104b" if MUSE_BOARD_FNK0104B
         default "guition_jc3248w535" if MUSE_BOARD_GUITION_JC3248W535
         default "waveshare_s3_lcd7" if MUSE_BOARD_WAVESHARE_S3_LCD7
@@ -931,6 +937,26 @@ menu "Muse"
             streams to Muse's dictation, the transcript so far is read with
             muse_dictation_text(), and nothing goes to the chat. For a
             keyboard's microphone key on a device with a text field.
+
+    config MUSE_TTS_GOOGLE
+        bool "Speak replies with Google Cloud Text-to-Speech"
+        depends on MUSE_VOICE_SESSION
+        default n
+        help
+            Replies to voice notes are shown as text at once and spoken as
+            soon as the speech arrives (muse_tts_google.h). The reply's text
+            is sent to Google, on the owner's own Google Cloud account and
+            API key, set over USB with google_tts_key=.
+
+    config MUSE_TTS_GOOGLE_LANGUAGE
+        string "Google Text-to-Speech language"
+        depends on MUSE_TTS_GOOGLE
+        default "ja-JP"
+
+    config MUSE_TTS_GOOGLE_VOICE
+        string "Google Text-to-Speech voice"
+        depends on MUSE_TTS_GOOGLE
+        default "ja-JP-Chirp3-HD-Kore"
 
     config MUSE_REPLY_NOTIFY
         bool "Flash the screen and ping when a reply arrives"

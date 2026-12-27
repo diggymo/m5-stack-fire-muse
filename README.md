@@ -16,6 +16,8 @@ limitations under the License.
 
 # Muse Gadgets
 
+> このリポジトリは、[Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk) に M5Stack Fire v2.7 の対応を追加したものです。使い方は [M5STACK_FIRE.md](M5STACK_FIRE.md) を見てください。
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/images/muse-gadgets-dark.png">

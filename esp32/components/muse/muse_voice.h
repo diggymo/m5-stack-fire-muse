@@ -124,6 +124,9 @@ int muse_voice_play_sound(const int16_t *pcm, size_t frames, muse_voice_sound_do
  * when it returns, and the voice task won't read them again. Any task. */
 void muse_voice_stop_sound(void);
 
+/* Plays the short rising chime for "connected" when the voice task is next idle. */
+void muse_voice_request_ready_chime(void);
+
 /* Runs muse_audio_loopback_test() at the current volume (when idle); results go to the log. */
 void muse_voice_request_loopback(void);
 

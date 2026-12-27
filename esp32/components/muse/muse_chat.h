@@ -78,6 +78,10 @@ const char *muse_chat_state_name(muse_chat_state_t state);
 /* Screen off, voice idle: check the connection less often. */
 void muse_chat_set_resting(bool resting);
 
+/* A request whose turn ended with Muse still working on it: its reply is still
+ * to come. From any task. */
+bool muse_chat_reply_pending(void);
+
 /* ---- Push-to-talk turns (voice task only) ---- */
 
 /* Token set and Wi-Fi up: a press can start a turn. */

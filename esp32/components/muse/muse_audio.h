@@ -55,6 +55,9 @@ int muse_audio_mic_gain_override_db(void);
 /* Measures the real capture/playback rates and per-mic levels; logs the result. */
 void muse_audio_selftest(void);
 
+/* A quick rising chime: Muse can be reached. */
+void muse_audio_ready_chime(void);
+
 /* Plays tones while recording, across mic gains; logs levels. For tuning. */
 void muse_audio_loopback_test(int volume);
 

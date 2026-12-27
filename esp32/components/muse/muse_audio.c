@@ -757,6 +757,30 @@ void muse_audio_chirp(int rising)
     muse_audio_write_end();
 }
 
+void muse_audio_ready_chime(void)
+{
+    /* C6 E6 G6 C7, the last one ringing. */
+    enum { PIECE = 160 };
+    static int16_t buf[PIECE];
+    static const float NOTES[] = { 1046.5f, 1318.5f, 1568.0f, 2093.0f };
+    static const int MS[] = { 70, 70, 70, 260 };
+    for (size_t k = 0; k < sizeof(NOTES) / sizeof(NOTES[0]); k++) {
+        int total = MUSE_AUDIO_RATE / 1000 * MS[k];
+        float phase = 0;
+        for (int at = 0; at < total; at += PIECE) {
+            int n = total - at < PIECE ? total - at : PIECE;
+            for (int i = 0; i < n; i++) {
+                float x = (float)(at + i) / total;
+                phase += 2.0f * (float)M_PI * NOTES[k] / MUSE_AUDIO_RATE;
+                float env = (x < 0.05f ? x / 0.05f : 1.0f) * (1.0f - x) * (1.0f - x);
+                buf[i] = (int16_t)(sinf(phase) * env * 7000.0f);
+            }
+            muse_audio_write(buf, n);
+        }
+    }
+    muse_audio_write_end();
+}
+
 #if CONFIG_MUSE_REPLY_NOTIFY
 void muse_audio_notify(void)
 {
