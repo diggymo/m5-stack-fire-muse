@@ -14,9 +14,15 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Muse Gadgets
+# M5Stack Fire で Muse と話す
+
+| 1. 中央のボタンを押しながら話す | 2. Muse に送信 | 3. 文字と声で回答 |
+|:---:|:---:|:---:|
+| <img src=".github/images/m5stack-fire/listening.jpg" width="260" alt="録音中の M5Stack Fire。画面に赤い枠と録音時間が出ている"> | <img src=".github/images/m5stack-fire/waiting.jpg" width="260" alt="声を送信中の M5Stack Fire"> | <img src=".github/images/m5stack-fire/speaking.jpg" width="260" alt="「今は18時42分だよ。」と表示しながら読み上げている M5Stack Fire"> |
 
 > このリポジトリは、[Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk) に M5Stack Fire v2.7 の対応を追加したものです。使い方は [M5STACK_FIRE.md](M5STACK_FIRE.md) を見てください。
+
+# Muse Gadgets
 
 <p align="center">
   <picture>
